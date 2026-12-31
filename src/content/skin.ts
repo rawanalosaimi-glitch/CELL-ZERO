@@ -1,0 +1,112 @@
+/** LEVEL 1, "First Contact". Learn to fly and shoot. Seeds that get away reach the bloodstream. */
+import { byDistance, type Level } from './level';
+
+export const SKIN: Level = {
+  id: 'skin',
+  boss: 'krust',
+  phases: 2,
+  bossStop: 2390,
+  bossAhead: 48,
+  goal: { kind: 'escape', max: 8 },
+  arms: [1, 2, 2],
+  dose: 1900,
+  harm: 0.7,
+  starScore: 200000,
+  sections: [
+    { name: 'The Pores', line: 'Welcome aboard, Commander', from: 0, radius: 15, speed: 23, bend: 0.8, look: 4, flow: 'drift' },
+    { name: 'Amber Canyon', line: 'Watch the hairs', from: 1080, radius: 22, speed: 25, bend: 0.6, look: 5, flow: 'drift' },
+    { name: 'The Root', line: 'It grew a shell', from: 2250, radius: 40, speed: 24, bend: 0, look: 6, flow: 'hall' },
+  ],
+  events: byDistance([
+    { z: 40, do: 'hint', text: 'Aim with the mouse. The ship follows' },
+    { z: 90, do: 'wave', type: 'drifter', at: [[0, 1]], ahead: 32 },
+    { z: 105, do: 'hint', text: 'Hold the left button to fire' },
+    { z: 210, do: 'line', n: 5, x: -3, y: 1 },
+    { z: 300, do: 'energy', n: 8, x: 4, y: -3, dx: -1, dy: 0.7 },
+    {
+      z: 340,
+      do: 'wave',
+      type: 'drifter',
+      at: [
+        [-5, 2],
+        [5, 2],
+      ],
+    },
+    {
+      z: 440,
+      do: 'seeds',
+      at: [
+        [-4, 3],
+        [4, 3],
+      ],
+    },
+    { z: 470, do: 'hint', text: 'Green seeds flee to the bloodstream. Stop them' },
+    { z: 560, do: 'cluster', angle: 0.3, cells: 7, gnawers: 1 },
+    { z: 575, do: 'hint', text: 'Press E for Dose Vision' },
+    { z: 640, do: 'unlock', weapon: 1 },
+    { z: 660, do: 'swarm', n: 12 },
+    { z: 800, do: 'energy', n: 8, x: -5, y: 2, dx: 1, dy: -0.5 },
+    {
+      z: 830,
+      do: 'seeds',
+      at: [
+        [-6, 0],
+        [0, 5],
+        [6, 0],
+      ],
+    },
+    { z: 930, do: 'wave', type: 'crust', at: [[0, 2]] },
+    { z: 960, do: 'hint', text: 'Shelled. Aim for its center eye' },
+    { z: 1140, do: 'bar', kind: 'hair', ang: 0.5, off: 2 },
+    { z: 1165, do: 'hint', text: 'Dodge with W A S D' },
+    { z: 1220, do: 'bar', kind: 'hair', ang: 2.2, off: -3 },
+    { z: 1250, do: 'line', n: 7, x: 4, y: 2 },
+    { z: 1330, do: 'cluster', angle: 3.4, cells: 8, gnawers: 2 },
+    {
+      z: 1390,
+      do: 'seeds',
+      at: [
+        [-7, 4],
+        [7, 4],
+        [0, -5],
+      ],
+    },
+    { z: 1470, do: 'bar', kind: 'hair', ang: 1.5, off: 4 },
+    { z: 1500, do: 'bar', kind: 'hair', ang: 1.7, off: -5 },
+    {
+      z: 1530,
+      do: 'wave',
+      type: 'lunger',
+      at: [
+        [-6, 2],
+        [6, 2],
+      ],
+    },
+    { z: 1600, do: 'repair', x: 2, y: 3 },
+    { z: 1630, do: 'snake', n: 11, turn: 1 },
+    { z: 1720, do: 'energy', n: 9, x: 0, y: -5, dx: 0.8, dy: 1 },
+    {
+      z: 1760,
+      do: 'wave',
+      type: 'crust',
+      at: [
+        [-6, 2],
+        [6, 2],
+      ],
+    },
+    { z: 1850, do: 'bar', kind: 'hair', ang: 0.2, off: -3 },
+    { z: 1880, do: 'bar', kind: 'hair', ang: 2.9, off: 5 },
+    {
+      z: 1910,
+      do: 'seeds',
+      at: [
+        [-8, 0],
+        [-3, 5],
+        [3, 5],
+        [8, 0],
+      ],
+    },
+    { z: 1990, do: 'swarm', n: 14 },
+    { z: 2090, do: 'repair', x: 0, y: 2 },
+  ]),
+};

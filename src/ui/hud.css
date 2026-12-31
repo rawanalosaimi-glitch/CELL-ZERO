@@ -1,0 +1,899 @@
+/* In-flight display: dark navy glass, crimson for fire, cyan for sight. */
+#hud {
+  --glass: #0a0d18a8;
+  --edge: #ffffff26;
+  --pad: max(calc(30 * var(--u)), 12px);
+  --b: calc(var(--size, 1) * clamp(88px, 27vh, 132px));
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  text-shadow: 0 1px 3px #000a;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.5s;
+}
+.playing #hud {
+  opacity: 1;
+  visibility: visible;
+}
+#hud > * {
+  position: absolute;
+}
+.bar {
+  display: block;
+  height: calc(12 * var(--u));
+  background: #0008;
+  border-radius: 99px;
+  overflow: hidden;
+}
+.bar i {
+  display: block;
+  height: 100%;
+  width: var(--w, 0%);
+  border-radius: 99px;
+  background: #7ff0ff;
+}
+
+/* top left: orders, replaced by the beam readout while Dose Vision is on */
+.tl {
+  left: max(var(--pad), env(safe-area-inset-left));
+  top: var(--pad);
+  width: max(calc(430 * var(--u)), 172px);
+  font-size: max(12px, calc(25 * var(--u)));
+}
+.orders,
+#scan {
+  background: var(--glass);
+  border: 1px solid var(--edge);
+  border-radius: 10px;
+  padding: calc(14 * var(--u)) calc(20 * var(--u));
+  transition:
+    opacity 0.25s,
+    translate 0.25s;
+}
+#scan {
+  position: absolute;
+  inset: 0 0 auto;
+  opacity: 0;
+  translate: -16px 0;
+  background: #061523d0;
+  border-color: #4fd8ff80;
+}
+.seeing .orders {
+  opacity: 0;
+  translate: -16px 0;
+}
+.seeing #scan {
+  opacity: 1;
+  translate: 0;
+}
+#place {
+  display: block;
+  font-size: 1.25em;
+  margin-bottom: 0.2em;
+}
+.ob {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 0 0.5em;
+  align-items: center;
+  line-height: 1.35;
+}
+.ob > i {
+  width: 0.62em;
+  height: 0.62em;
+  border: 1.5px solid #fffb;
+  border-radius: 2px;
+}
+.ob.done > i {
+  background: #6ef0a0;
+  border-color: #6ef0a0;
+}
+.ob b {
+  font:
+    700 1em 'Saira Condensed',
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.ob .bar {
+  grid-column: 2/-1;
+  height: max(3px, calc(6 * var(--u)));
+}
+#goal {
+  background: #ffb35c;
+}
+#tissue {
+  background: #6ef0a0;
+}
+.ob.low b {
+  color: #ff8a7a;
+}
+.ob.low .bar i {
+  background: #ff4a5e;
+}
+#scanname {
+  display: block;
+  color: #8fe9ff;
+  font-size: 1.15em;
+  text-transform: capitalize;
+}
+#chart {
+  display: block;
+  width: 100%;
+  height: max(38px, calc(96 * var(--u)));
+  margin: 0.1em 0 0.2em;
+}
+#marks path {
+  stroke-width: 3;
+  vector-effect: non-scaling-stroke;
+}
+#marks .t {
+  stroke: #d58bff;
+}
+#marks .h {
+  stroke: #ffd257;
+  stroke-dasharray: 4 3;
+}
+.scanrow {
+  display: flex;
+  justify-content: space-between;
+  line-height: 1.25;
+}
+.scanrow span {
+  color: #d58bff;
+}
+.scanrow b {
+  font:
+    700 1.1em 'Saira Condensed',
+    sans-serif;
+}
+#scancells span {
+  color: #ffd257;
+}
+#scancells b {
+  color: #6ef0a0;
+}
+#scancells.harm b {
+  color: #ff7a6a;
+}
+#scandepth {
+  color: #c8d6e6;
+}
+#scantip {
+  display: block;
+  color: #ffd257;
+}
+#scantip:empty {
+  display: none;
+}
+
+/* top centre */
+#top {
+  left: 50%;
+  translate: -50% 0;
+  top: var(--pad);
+  text-align: center;
+}
+#clock {
+  display: inline-block;
+  padding: 0.1em 0.9em;
+  background: var(--glass);
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: max(14px, calc(30 * var(--u)));
+  font-variant-numeric: tabular-nums;
+}
+#boss {
+  display: none;
+  width: min(calc(800 * var(--u)), 40vw);
+  margin-top: calc(8 * var(--u));
+}
+#boss.on {
+  display: block;
+}
+#boss b {
+  font-size: max(22px, calc(56 * var(--u)));
+}
+#bossline {
+  display: block;
+  font-size: max(12px, calc(24 * var(--u)));
+}
+.seg {
+  display: flex;
+  gap: calc(8 * var(--u));
+  margin-top: calc(8 * var(--u));
+}
+.seg .bar {
+  flex: 1;
+  height: max(6px, calc(16 * var(--u)));
+  border-radius: 3px;
+}
+.seg i {
+  background: linear-gradient(90deg, #ff1f45, #ff7a4a);
+  border-radius: 0;
+}
+
+#hint {
+  width: fit-content;
+  max-width: 44vw;
+  margin: calc(14 * var(--u)) auto 0;
+  padding: 0.25em 1em;
+  background: #0a0d18c0;
+  border-radius: 12px;
+  font-size: max(14px, calc(30 * var(--u)));
+  text-wrap: balance;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+#hint.on {
+  opacity: 1;
+}
+
+/* Radiation Duel: both scores */
+#versus {
+  display: none;
+  grid-template-columns: auto minmax(calc(260 * var(--u)), 14vw) auto;
+  gap: 0 calc(16 * var(--u));
+  align-items: center;
+  margin-top: calc(8 * var(--u));
+  padding: calc(6 * var(--u)) calc(20 * var(--u));
+  background: var(--glass);
+  border: 1px solid var(--edge);
+  border-radius: 10px;
+  font-size: max(11px, calc(22 * var(--u)));
+}
+.duel #versus {
+  display: grid;
+}
+#versus b {
+  font-size: max(20px, calc(48 * var(--u)));
+  font-variant-numeric: tabular-nums;
+  min-width: 2.2em;
+}
+#vme {
+  color: #7ff0ff;
+  text-align: right;
+}
+#vthem {
+  color: #ff7a90;
+  text-align: left;
+}
+@media (max-width: 700px) {
+  #versus {
+    grid-template-columns: auto minmax(20px, 1fr) auto;
+    width: 27vw;
+    padding: 4px 6px;
+    gap: 0 5px;
+  }
+  #versus #vname {
+    display: none;
+  }
+  #versus #vrival {
+    grid-column: 1/-1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+@media (max-width: 700px) and (orientation: portrait) {
+  #versus {
+    width: 72vw;
+  }
+}
+.tug {
+  height: max(6px, calc(14 * var(--u)));
+  background: #ff3c5c;
+  border-radius: 3px;
+  overflow: hidden;
+}
+.tug i {
+  display: block;
+  height: 100%;
+  width: var(--w, 50%);
+  background: #48d8ff;
+  border-right: 3px solid #fff;
+  transition: width 0.4s;
+}
+#vname,
+#vrival {
+  white-space: nowrap;
+  text-align: left;
+}
+#vname {
+  color: #a8f0ff;
+}
+#vrival {
+  grid-column: 2/-1;
+  text-align: right;
+  color: #ffc0c8;
+}
+#clock.low {
+  color: #ff8a7a;
+}
+.duel #banner {
+  top: 36%;
+}
+.duel #combo {
+  display: none;
+}
+.duel #boss b,
+.duel #bossline {
+  display: none;
+}
+#count {
+  left: 0;
+  right: 0;
+  top: 32%;
+  text-align: center;
+  font:
+    800 max(110px, calc(300 * var(--u)))/1 'Saira Extra Condensed',
+    sans-serif;
+  text-shadow: 0 0 60px #ff3c5c;
+}
+
+/* top right */
+#bpause {
+  right: max(var(--pad), env(safe-area-inset-right));
+  top: var(--pad);
+  width: max(44px, calc(70 * var(--u)));
+  height: max(44px, calc(70 * var(--u)));
+  border-radius: 10px;
+}
+#bpause path {
+  stroke-width: 9;
+}
+#combo {
+  right: calc(max(var(--pad), env(safe-area-inset-right)) + max(44px, 70 * var(--u)) + 22 * var(--u));
+  top: var(--pad);
+  text-align: right;
+  font-size: max(12px, calc(22 * var(--u)));
+}
+#score {
+  font:
+    800 max(24px, calc(58 * var(--u)))/0.95 'Saira Extra Condensed',
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+#combo > :not(#score) {
+  transition: opacity 0.3s;
+}
+#combo.off > :not(#score) {
+  opacity: 0;
+}
+#mult {
+  font:
+    800 max(34px, calc(92 * var(--u)))/0.9 'Saira Extra Condensed',
+    sans-serif;
+  color: #ffd257;
+  display: block;
+}
+#combo.hot #mult {
+  color: #ff9a3c;
+  text-shadow: 0 0 calc(40 * var(--u)) #ff5a1c;
+}
+#combo .bar {
+  width: max(80px, calc(170 * var(--u)));
+  height: 4px;
+  margin: 3px 0 0 auto;
+}
+#combo .bar i {
+  background: #ffd257;
+}
+#nextm {
+  opacity: 0.75;
+}
+
+/* bottom centre */
+#vitals {
+  left: 50%;
+  translate: -50% 0;
+  bottom: max(calc(26 * var(--u)), env(safe-area-inset-bottom), 8px);
+  display: flex;
+  gap: calc(14 * var(--u));
+}
+.pill {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  width: clamp(88px, calc(270 * var(--u)), 15vw);
+  padding: calc(8 * var(--u)) max(10px, calc(20 * var(--u)));
+  background: var(--glass);
+  border: 1px solid var(--edge);
+  border-radius: 12px;
+  font-size: max(12px, calc(26 * var(--u)));
+}
+.pill b {
+  font:
+    700 1em 'Saira Condensed',
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.pill .bar {
+  grid-column: 1/-1;
+  height: max(4px, calc(9 * var(--u)));
+  margin: 2px 0;
+}
+#hull {
+  background: #5fe08a;
+}
+#hull.low,
+#dose.low {
+  background: #ff4a5e;
+  animation: blink 0.8s infinite alternate;
+}
+#dose {
+  background: #58b4ff;
+}
+#energy {
+  background: #ffc24a;
+}
+#energy.full {
+  background: linear-gradient(90deg, #fff, #ffc24a);
+}
+@keyframes blink {
+  to {
+    opacity: 0.4;
+  }
+}
+
+/* controls */
+.ctl {
+  pointer-events: auto;
+  touch-action: none;
+  -webkit-touch-callout: none;
+  background: var(--glass);
+  border: 1px solid var(--edge);
+  text-align: center;
+  transition: scale 0.08s;
+}
+.ctl:active {
+  scale: 0.93;
+}
+.ctl svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: #fff;
+  stroke-width: 3;
+}
+.ctl .track {
+  stroke: #ffffff30;
+}
+.ctl .load {
+  stroke-width: 6;
+  stroke-dasharray: calc(var(--c, 1) * 289) 289;
+  transform: rotate(-90deg);
+}
+.ctl kbd {
+  position: absolute;
+  right: -2px;
+  bottom: -2px;
+  padding: 0 0.4em;
+  border-radius: 5px;
+  background: #0a0d18e0;
+  border: 1px solid #ffffff50;
+  font:
+    700 max(12px, calc(20 * var(--u)))/1.3 'Saira Condensed',
+    sans-serif;
+}
+.touch .ctl kbd {
+  display: none;
+}
+#bfire {
+  display: none;
+  right: calc(max(24px, env(safe-area-inset-right)) + 6px);
+  bottom: calc(max(18px, env(safe-area-inset-bottom)) + 4px);
+  width: var(--b);
+  height: var(--b);
+  border-radius: 50%;
+  background: radial-gradient(circle, #6a0f1ce0 30%, #2a0710d0 72%);
+  border: 0;
+  box-shadow:
+    0 0 0 3px #ff5a62,
+    0 0 26px #ff2f4a90,
+    inset 0 0 24px #ff2f4a70;
+}
+#bfire .track {
+  stroke: #ff8a8440;
+}
+#bfire .load {
+  stroke: #ffc9b8;
+}
+#bfire .tre {
+  fill: #ffd9b8;
+  stroke: none;
+}
+#bfire .gap {
+  fill: #4a0c17;
+}
+#bfire:active {
+  background: radial-gradient(circle, #ff5a4ad0 20%, #7a1020e0 74%);
+}
+#bfire.charging {
+  box-shadow:
+    0 0 0 3px #d9a8ff,
+    0 0 34px #b06bff,
+    inset 0 0 24px #b06bff90;
+}
+#bfire.charging .load {
+  stroke: #e9d0ff;
+  stroke-width: 9;
+}
+#bswap {
+  --s: calc(var(--b) * 0.54);
+  right: calc(max(var(--pad), env(safe-area-inset-right)));
+  bottom: max(calc(30 * var(--u)), 12px);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: none;
+  border: 0;
+  text-align: right;
+}
+#bswap.only {
+  pointer-events: none;
+}
+#bswap .face {
+  width: var(--s);
+  height: var(--s);
+  padding: calc(var(--s) * 0.2);
+  border-radius: 50%;
+  background: #0a0d18c8;
+  box-shadow:
+    0 0 0 2px var(--t),
+    0 0 16px color-mix(in srgb, var(--t) 45%, #0000);
+}
+#bswap .face svg {
+  stroke: none;
+}
+#bswap .gun {
+  display: grid;
+  justify-items: end;
+  line-height: 1.1;
+}
+#bswap .gun b {
+  font-size: max(17px, calc(34 * var(--u)));
+  color: var(--t);
+}
+#bswap small {
+  font-size: max(12px, calc(21 * var(--u)));
+  text-transform: capitalize;
+}
+.dots {
+  display: flex;
+  gap: 4px;
+  margin-top: 3px;
+}
+.dots i {
+  width: 12px;
+  height: 3px;
+  border-radius: 2px;
+  background: #ffffff50;
+}
+.dots .on {
+  background: var(--t);
+}
+#bvision {
+  right: max(var(--pad), env(safe-area-inset-right));
+  bottom: calc(max(30 * var(--u), 12px) + var(--b) * 0.54 + 16px);
+  width: calc(var(--b) * 0.54);
+  height: calc(var(--b) * 0.54);
+  border-radius: 50%;
+  box-shadow: 0 0 14px #35c8ff50;
+}
+#bvision .load {
+  stroke: #56dcff;
+}
+#bvision .scope,
+#bvision .dot0 {
+  stroke: #d8f6ff;
+}
+#bvision .dot0 {
+  fill: #d8f6ff;
+}
+#bvision.wait .scope,
+#bvision.wait .dot0 {
+  opacity: 0.25;
+}
+#bvision.wait .load {
+  stroke: #7f93a8;
+}
+#bvision.on {
+  background: #0c4a66d0;
+  box-shadow: 0 0 26px #35c8ff;
+}
+#visionn {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: calc(var(--b) * 0.2);
+}
+#stick {
+  display: none;
+  left: calc(max(30px, env(safe-area-inset-left)) + 4px);
+  bottom: calc(max(24px, env(safe-area-inset-bottom)) + 4px);
+  width: calc(116px * var(--grow, var(--size, 1)));
+  height: calc(116px * var(--grow, var(--size, 1)));
+  border-radius: 50%;
+  background: #0a0d1866;
+  border: 1.5px solid #ffffff50;
+}
+#stick i {
+  position: absolute;
+  inset: 31%;
+  border-radius: 50%;
+  background: #ffffff70;
+  translate: calc(var(--dx, 0) * 44px * var(--size, 1)) calc(var(--dy, 0) * 44px * var(--size, 1));
+}
+#stick.on {
+  border-color: #fffb;
+}
+#depths {
+  display: none;
+  gap: 8px;
+}
+#depths button {
+  width: 46px;
+  height: 46px;
+  border-radius: 10px;
+  font:
+    700 26px/1 'Saira Condensed',
+    sans-serif;
+}
+
+/* two thumbs */
+.touch #stick,
+.touch #bfire {
+  display: block;
+}
+.touch :is(#stick, #bfire, #bswap, #bvision, #depths) {
+  opacity: var(--alpha, 0.85);
+}
+.touch #bswap {
+  right: calc(max(24px, env(safe-area-inset-right)) + 6px + var(--b) * 0.5);
+  translate: 50% 0;
+  bottom: calc(max(18px, env(safe-area-inset-bottom)) + var(--b) + 16px);
+  --s: calc(var(--b) * 0.52);
+  flex-direction: column;
+  gap: 5px;
+}
+.touch #bswap .gun {
+  justify-items: center;
+  text-align: center;
+}
+.touch #bswap .gun b {
+  font-size: 15px;
+}
+.touch #nextm {
+  display: none;
+}
+.touch #bvision {
+  right: calc(max(24px, env(safe-area-inset-right)) + var(--b) + 22px);
+  bottom: calc(max(18px, env(safe-area-inset-bottom)) + var(--b) * 0.6);
+  width: calc(var(--b) * 0.58);
+  height: calc(var(--b) * 0.58);
+}
+.touch .pill {
+  width: clamp(76px, 13vw, 190px);
+}
+.touch.depths .seeing #depths {
+  display: flex;
+  right: calc(max(24px, env(safe-area-inset-right)) + var(--b) * 1.58 + 34px);
+  bottom: calc(max(18px, env(safe-area-inset-bottom)) + var(--b) * 0.65);
+}
+.touch.lefty #stick {
+  left: auto;
+  right: calc(max(30px, env(safe-area-inset-right)) + 4px);
+}
+.touch.lefty #bfire,
+.touch.lefty #bswap {
+  right: auto;
+  left: calc(max(24px, env(safe-area-inset-left)) + 6px);
+}
+.touch.lefty #bswap {
+  left: calc(max(24px, env(safe-area-inset-left)) + 6px + var(--b) * 0.5);
+  translate: -50% 0;
+}
+.touch.lefty #bvision,
+.touch.lefty.depths .seeing #depths {
+  right: auto;
+  left: calc(max(24px, env(safe-area-inset-left)) + var(--b) + 22px);
+}
+.touch.lefty.depths .seeing #depths {
+  left: calc(max(24px, env(safe-area-inset-left)) + var(--b) * 1.58 + 34px);
+}
+
+/* reticle, target frame and predictions */
+#ret {
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+}
+#ret svg {
+  position: absolute;
+  width: calc(100 * var(--u));
+  min-width: 54px;
+  translate: -50% -50%;
+  overflow: visible;
+  fill: none;
+  stroke: #fff;
+  stroke-width: 4;
+  transition: scale 0.12s;
+}
+#ret.on svg {
+  stroke: #ff5a72;
+  scale: 0.8;
+}
+#ret.crit svg {
+  stroke: #ffd257;
+  scale: 0.62;
+}
+#ret .ch {
+  stroke: #c79bff;
+  stroke-width: 9;
+  stroke-dasharray: calc(var(--c, 0) * 283) 283;
+  transform: rotate(-90deg);
+}
+#box {
+  left: 0;
+  top: 0;
+}
+#box::before {
+  content: '';
+  position: absolute;
+  inset: calc(var(--r) * -1);
+  width: calc(var(--r) * 2);
+  height: calc(var(--r) * 2);
+  border: 2px solid #ff5a72;
+  border-radius: 28%;
+  -webkit-mask: conic-gradient(#000 25%, #0000 0 50%, #000 0 75%, #0000 0);
+  mask: conic-gradient(
+    from 22deg,
+    #000 46deg,
+    #0000 0 90deg,
+    #000 0 136deg,
+    #0000 0 180deg,
+    #000 0 226deg,
+    #0000 0 270deg,
+    #000 0 316deg,
+    #0000 0
+  );
+}
+#box.crit::before {
+  border-color: #ffd257;
+}
+#box .bar {
+  position: absolute;
+  width: calc(var(--r) * 1.6);
+  left: calc(var(--r) * -0.8);
+  top: calc(var(--r) * -1 - 12px);
+  height: 4px;
+}
+#box .bar i {
+  background: #ff5a72;
+}
+#tags div {
+  position: absolute;
+  left: 0;
+  top: 0;
+  padding: 0 0.45em;
+  border-radius: 5px;
+  background: #061523c8;
+  color: #e3b3ff;
+  font-weight: 700;
+  font-size: max(13px, calc(26 * var(--u)));
+  white-space: nowrap;
+}
+#tags .crit {
+  color: #ffd257;
+}
+#tags .harm {
+  color: #fff;
+  background: #a3202ccc;
+}
+#depth {
+  left: 50%;
+  translate: -50% 0;
+  top: 62%;
+  font:
+    800 max(20px, calc(44 * var(--u)))/1 'Saira Extra Condensed',
+    sans-serif;
+  opacity: 0;
+}
+#depth.on {
+  opacity: 1;
+}
+@media (orientation: portrait) and (max-width: 700px) {
+  #top {
+    top: 176px;
+  }
+  #hint {
+    max-width: 88vw;
+  }
+  #combo {
+    top: 62px;
+    right: max(12px, env(safe-area-inset-right));
+  }
+  #vitals {
+    bottom: calc(var(--b) * 2.1 + 24px);
+  }
+  .touch .pill {
+    width: 27vw;
+  }
+  #boss {
+    width: 80vw;
+  }
+}
+/* very narrow screens: large buttons may only grow as far as they still fit */
+@media (max-width: 620px) {
+  #hud {
+    --grow: min(var(--size, 1), 1.02);
+    --b: calc(min(var(--size, 1), 1.1) * clamp(88px, 27vh, 104px));
+  }
+}
+
+/* squad: a panel row and, in the scene, a name over each ship */
+#crew {
+  position: absolute;
+  left: calc(14px + env(safe-area-inset-left));
+  top: 168px;
+  display: grid;
+  gap: 6px;
+  width: 150px;
+  pointer-events: none;
+}
+#crew > div {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  font-size: 13px;
+}
+#crew b {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-shadow: 0 1px 3px #000;
+}
+#crew i {
+  grid-column: 1 / -1;
+  height: 5px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #5dffb0 var(--w), #0008 var(--w));
+}
+#crew .me b {
+  color: #7ff0ff;
+}
+#crew .down i {
+  background: linear-gradient(90deg, #ffd257 var(--w), #ff2e5066 var(--w));
+}
+#crew em {
+  font-style: normal;
+  color: #ffb08a;
+}
+@media (max-height: 460px) {
+  #crew {
+    top: 118px;
+    width: 120px;
+  }
+}
+
+/* Dose Vision's answer: green, yellow or red, and always in words too */
+#scan {
+  border-left: 5px solid var(--v, #4fd8ff);
+}
+#verdict {
+  display: block;
+  color: var(--v, #fff);
+  font-size: 1.25em;
+  line-height: 1.15;
+}
+#band {
+  fill: #fff3;
+  stroke: #fffa;
+  stroke-dasharray: 3 3;
+  vector-effect: non-scaling-stroke;
+}
+.seeing #ret svg {
+  stroke: var(--v, #fff);
+}

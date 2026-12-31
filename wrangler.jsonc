@@ -1,0 +1,20 @@
+{
+  // The online game: page and duel rooms on one free Cloudflare Worker. Steps: docs/HOSTING.md
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "cell-zero",
+  "main": "online/worker.ts",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./dist-online", "binding": "ASSETS", "run_worker_first": ["/duel/*", "/squad/*", "/world", "/run"] },
+  "durable_objects": { "bindings": [
+      { "name": "ROOMS", "class_name": "Room" },
+      { "name": "SQUADS", "class_name": "Squad" },
+      { "name": "WORLD", "class_name": "World" },
+      { "name": "JUDGE", "class_name": "Judge" }
+    ] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Room", "Squad", "World", "Judge"] }],
+  // Public, not a secret. Fill in to switch on Google sign-in: docs/HOSTING.md
+  "vars": { "GOOGLE_CLIENT_ID": "" },
+  "workers_dev": true,
+  "send_metrics": false,
+  "observability": { "enabled": true }
+}

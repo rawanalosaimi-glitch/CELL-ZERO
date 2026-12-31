@@ -1,0 +1,194 @@
+{
+ "cheating and access": {
+  "forged sign-in": 401,
+  "no sign-in": 401,
+  "faster than time": "faster than time",
+  "third player": "refused",
+  "impossible input": "impossible input"
+ },
+ "squad, device to device (WebRTC)": {
+  "delivered": 200,
+  "expected": 200,
+  "deliveryMs": {
+   "n": 200,
+   "median": 1,
+   "p95": 1,
+   "max": 1
+  }
+ },
+ "squad relay, 4 players": {
+  "delivered": 1200,
+  "expected": 1200,
+  "deliveryMs": {
+   "n": 1200,
+   "median": 1,
+   "p95": 1,
+   "max": 3
+  }
+ },
+ "duel, good connection": {
+  "sameResultOnBoth": true,
+  "localMatchesServer": true,
+  "players": [
+   {
+    "outcome": "won",
+    "score": 207714,
+    "ticks": 1854,
+    "hash": "5afc504a"
+   },
+   {
+    "outcome": "won",
+    "score": 207702,
+    "ticks": 1872,
+    "hash": "7997bab5"
+   }
+  ],
+  "roundTripMs": [
+   {
+    "n": 62,
+    "median": 1.7,
+    "p95": 2.9,
+    "max": 6
+   },
+   {
+    "n": 63,
+    "median": 1.6,
+    "p95": 2.7,
+    "max": 6.7
+   }
+  ],
+  "opponentUpdateGapMs": [
+   {
+    "n": 62,
+    "median": 496.3,
+    "p95": 512.3,
+    "max": 513.1
+   },
+   {
+    "n": 61,
+    "median": 496.2,
+    "p95": 512.5,
+    "max": 513
+   }
+  ],
+  "reconnects": [
+   0,
+   0
+  ],
+  "ticksResent": [
+   0,
+   0
+  ],
+  "restoredTicks": 0
+ },
+ "duel, one player reloads the page": {
+  "sameResultOnBoth": true,
+  "localMatchesServer": true,
+  "players": [
+   {
+    "outcome": "won",
+    "score": 207679,
+    "ticks": 1866,
+    "hash": "eb3bcb65"
+   },
+   {
+    "outcome": "won",
+    "score": 207714,
+    "ticks": 1854,
+    "hash": "5afc504a"
+   }
+  ],
+  "roundTripMs": [
+   {
+    "n": 62,
+    "median": 82.1,
+    "p95": 112.1,
+    "max": 128.1
+   },
+   {
+    "n": 46,
+    "median": 82,
+    "p95": 111.9,
+    "max": 119
+   }
+  ],
+  "opponentUpdateGapMs": [
+   {
+    "n": 62,
+    "median": 496.3,
+    "p95": 534.3,
+    "max": 560
+   },
+   {
+    "n": 44,
+    "median": 496,
+    "p95": 541,
+    "max": 556.2
+   }
+  ],
+  "reconnects": [
+   0,
+   0
+  ],
+  "ticksResent": [
+   0,
+   0
+  ],
+  "restoredTicks": 510
+ },
+ "duel, 100 and 150 ms each way, one player offline for 3 s": {
+  "sameResultOnBoth": true,
+  "localMatchesServer": true,
+  "players": [
+   {
+    "outcome": "won",
+    "score": 207714,
+    "ticks": 1854,
+    "hash": "5afc504a"
+   },
+   {
+    "outcome": "won",
+    "score": 207702,
+    "ticks": 1872,
+    "hash": "7997bab5"
+   }
+  ],
+  "roundTripMs": [
+   {
+    "n": 62,
+    "median": 207.9,
+    "p95": 256.1,
+    "max": 290.3
+   },
+   {
+    "n": 56,
+    "median": 304.1,
+    "p95": 400.2,
+    "max": 448.5
+   }
+  ],
+  "opponentUpdateGapMs": [
+   {
+    "n": 56,
+    "median": 507.3,
+    "p95": 636.9,
+    "max": 3730.2
+   },
+   {
+    "n": 55,
+    "median": 507,
+    "p95": 613.1,
+    "max": 3503.9
+   }
+  ],
+  "reconnects": [
+   0,
+   1
+  ],
+  "ticksResent": [
+   0,
+   222
+  ],
+  "restoredTicks": 0
+ }
+}

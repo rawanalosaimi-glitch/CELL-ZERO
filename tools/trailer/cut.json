@@ -1,0 +1,250 @@
+[
+ [
+  "Opening",
+  "rampart",
+  1,
+  4,
+  "",
+  ""
+ ],
+ [
+  "Opening",
+  "krust",
+  0,
+  3.5,
+  "",
+  "Inside a living body, something is growing."
+ ],
+ [
+  "Opening",
+  "static",
+  1,
+  3.5,
+  "",
+  "You have one ship and four kinds of radiation."
+ ],
+ [
+  "Opening",
+  "card:title",
+  0,
+  5,
+  "CELL ZERO",
+  "Precision Is Survival."
+ ],
+ [
+  "Concept",
+  "home",
+  0,
+  6.5,
+  "The mission",
+  "Destroy the tumor. Protect the patient."
+ ],
+ [
+  "Concept",
+  "lung",
+  0,
+  6.5,
+  "Fly through organs",
+  "Violet is tumor. Gold is healthy, and it must live."
+ ],
+ [
+  "Concept",
+  "brain",
+  0,
+  6.5,
+  "Every shot costs",
+  "Your radiation budget is limited. A miss costs double."
+ ],
+ [
+  "Gameplay",
+  "liver",
+  0,
+  7.5,
+  "Five organs",
+  "Each has its own rules. In the liver, leave too many clots behind and you lose."
+ ],
+ [
+  "Gameplay",
+  "krust",
+  3.5,
+  4.5,
+  "Five bosses",
+  "KRUST hides behind armor."
+ ],
+ [
+  "Gameplay",
+  "anchor",
+  0,
+  7,
+  "ANCHOR",
+  "It swings, and its dark core resists most beams."
+ ],
+ [
+  "Gameplay",
+  "bone",
+  0,
+  6,
+  "Dense bone",
+  "Beams stop sooner here."
+ ],
+ [
+  "Gameplay",
+  "rampart",
+  5,
+  5,
+  "RAMPART",
+  "It rebuilds its wall. Strike while it is open."
+ ],
+ [
+  "Weapons",
+  "still:docs/phase-1/photon.jpg",
+  0,
+  3.5,
+  "HELIOS: photon",
+  "Goes through everything in line."
+ ],
+ [
+  "Weapons",
+  "still:docs/phase-1/electron.jpg",
+  0,
+  3.5,
+  "ARC: electron",
+  "Wide and short. For things close by."
+ ],
+ [
+  "Weapons",
+  "still:docs/phase-1/proton.jpg",
+  0,
+  3.5,
+  "BRAGG: proton",
+  "Bursts at one depth. Little goes beyond."
+ ],
+ [
+  "Weapons",
+  "still:docs/phase-1/carbon.jpg",
+  0,
+  3.5,
+  "HADRON: carbon",
+  "Slow to charge. Breaks dark cores."
+ ],
+ [
+  "Weapons",
+  "lab",
+  0,
+  10.5,
+  "Radiation Lab",
+  "Upgrades add power, never new physics. Credits are earned, never bought."
+ ],
+ [
+  "Dose Vision",
+  "visiona",
+  0,
+  6.5,
+  "Dose Vision",
+  "See the shot before you fire: green, yellow or red."
+ ],
+ [
+  "Dose Vision",
+  "visionb",
+  0,
+  8.5,
+  "No tricks",
+  "The preview and the real shot are the same calculation."
+ ],
+ [
+  "Adaptive AI",
+  "mind",
+  0,
+  7.5,
+  "The tumor learns you",
+  "Machine learning on your device picks its next tactic, and tells you why."
+ ],
+ [
+  "Adaptive AI",
+  "still:tools/trailer/stills/st-mind.jpg",
+  0,
+  5,
+  "Open to see",
+  "What it learned about you. It wants a fair fight, not a win."
+ ],
+ [
+  "Adaptive AI",
+  "card:ai",
+  0,
+  7,
+  "",
+  "Does it learn? Measured: 0.42 without adapting, 0.54 at random, 0.58 with the learning tumor."
+ ],
+ [
+  "Modes",
+  "win",
+  0.5,
+  6.5,
+  "Solo Campaign",
+  "Stars, credits, ranks, and always a next goal."
+ ],
+ [
+  "Modes",
+  "still:tools/trailer/stills/sq-room.jpg",
+  0,
+  3.5,
+  "Squad Campaign",
+  "Two to four pilots, one mission."
+ ],
+ [
+  "Modes",
+  "still:tools/trailer/stills/sq-f3.jpg",
+  0,
+  3.5,
+  "Fly together",
+  "Two browsers in one world, on one test computer."
+ ],
+ [
+  "Modes",
+  "still:tools/trailer/stills/sq-f1.jpg",
+  0,
+  4,
+  "Crossfire",
+  "Two beams on one target hit harder."
+ ],
+ [
+  "Modes",
+  "duelb",
+  2,
+  8.5,
+  "Radiation Duel",
+  "Same tumor, two worlds. The cleaner treatment wins. Here: practice against a scripted pilot."
+ ],
+ [
+  "Development",
+  "card:arch",
+  0,
+  6.5,
+  "",
+  "A run is its button presses. The server flies it again to calculate the score."
+ ],
+ [
+  "Development",
+  "card:science",
+  0,
+  7,
+  "",
+  "Four simplified beam models. A game, not a treatment planning tool."
+ ],
+ [
+  "Development",
+  "card:build",
+  0,
+  7,
+  "",
+  "One developer, Rawan Helal Alosaimi, assisted by Claude Code. 171 automated tests."
+ ],
+ [
+  "Closing",
+  "card:end",
+  0,
+  7,
+  "",
+  "The strongest beam does not always win. The smartest radiation strategy wins. Rawan Helal Alosaimi."
+ ]
+]

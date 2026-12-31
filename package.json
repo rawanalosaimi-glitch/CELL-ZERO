@@ -1,0 +1,42 @@
+{
+  "name": "cell-zero",
+  "version": "0.5.0",
+  "private": true,
+  "type": "module",
+  "description": "CELL ZERO - a 3D sci-fi shooter inside the human body. Campaign levels: Skin, Lung, Brain.",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build && node tools/single-file.mjs",
+    "preview": "vite preview --port 4173",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p online",
+    "e2e": "playwright test",
+    "e2e:online": "playwright test -c playwright.online.config.ts",
+    "balance": "vite-node tools/balance.ts",
+    "build:online": "npm run typecheck && vite build --mode online --outDir dist-online",
+    "online": "npm run build:online && wrangler dev --port 8787",
+    "deploy": "npm run build:online && wrangler deploy",
+    "squad": "vite-node tools/squad.ts",
+    "duel": "vite-node tools/duel.ts"
+  },
+  "dependencies": {
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261229.1",
+    "@fontsource/saira-condensed": "^6.0.1",
+    "@fontsource/saira-extra-condensed": "^6.0.1",
+    "@playwright/test": "^1.63.0",
+    "@types/node": "^26.6.12",
+    "@types/three": "^0.188.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vite-node": "^6.0.0",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.177.0"
+  },
+  "author": "Rawan Helal Alosaimi"
+}

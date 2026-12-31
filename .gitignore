@@ -1,0 +1,14 @@
+node_modules
+dist
+test-results
+playwright-report
+.env*
+dist-online
+.wrangler
+.ui.mjs
+.dbg.mjs
+.sq.mjs
+.dv.mjs
+.lv.mjs
+.*.mjs
+submission/*.mp4

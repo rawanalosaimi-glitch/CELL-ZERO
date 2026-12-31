@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>CELL ZERO</title>
+<meta name="claude:search" content="CELL ZERO: a 3D sci-fi shooter set inside the human body. Five levels, Skin, Lung, Brain, Liver and Bone, each with its own enemies, hazards and boss. Fly a small white ship, blast violet tumor creatures, spare the golden healthy cells and manage a dose budget. Four beam weapons, stars, ranks, upgrades, achievements and daily and weekly challenges. An adaptive tumor AI learns how you play. Practice duels against a scripted pilot. Dose Vision shows what a shot will do before it is fired. Mouse and keyboard, or a touch stick and one fire button.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+</head>
+<body>
+<canvas id="gl"></canvas>
+<div id="hud">
+  <div class="tl"><div class="orders"><b id="place"></b><div class="ob" id="obboss"><i></i><span id="goalboss"></span></div><div class="ob" id="goalbox"><i></i><span id="goalname"></span><b id="goaln"></b><div class="bar"><i id="goal"></i></div></div><div class="ob" id="tissuebox"><i></i><span>Healthy tissue</span><b id="tissuen"></b><div class="bar"><i id="tissue"></i></div></div><div class="ob plain" id="tumorbox" hidden><span>Tumor AI</span><b id="tumorn"></b></div></div>
+    <div id="scan"><b id="scanname"></b><b id="verdict"></b><svg id="chart" viewBox="0 0 200 74" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="ramp" x1="0" x2="0" y1="66" y2="6" gradientUnits="userSpaceOnUse"></linearGradient></defs><rect id="band" y="2" height="64" width="0"/><path id="curve" fill="url(#ramp)"/><path d="M0 66H200" stroke="#fff6" fill="none"/><g id="marks"></g></svg><div class="scanrow"><span>Tumor</span><b id="scantumor"></b></div><div class="scanrow"><span>Covered</span><b id="scancover"></b></div><div class="scanrow safe" id="scancells"><span>Healthy</span><b id="scanhealthy"></b></div><span id="scandepth"></span><span id="scantip"></span></div></div>
+  <div id="top"><span id="clock">0:00</span><div id="versus"><b id="vme">0</b><div class="tug"><i id="tug"></i></div><b id="vthem">0</b><span id="vname">You</span><span id="vrival"></span></div><div id="boss"><b id="bossname"></b><span id="bossline"></span><div class="seg"><div class="bar"><i id="b1"></i></div><div class="bar"><i id="b2"></i></div><div class="bar"><i id="b3"></i></div></div></div><div id="hint"></div></div>
+  <div id="combo"><div id="score">0</div><b id="mult">×1</b><span id="chain"></span><div class="bar"><i id="chainbar"></i></div><span id="nextm"></span></div>
+  <div id="vitals"><div class="pill" id="phull"><span>Hull</span><b id="hulln"></b><div class="bar"><i id="hull"></i></div></div><div class="pill" id="pdose"><span>Dose</span><b id="dosen"></b><div class="bar"><i id="dose"></i></div></div><div class="pill" id="penergy"><span>Energy</span><b id="energyn"></b><div class="bar"><i id="energy"></i></div></div></div>
+  <div id="box" hidden><div class="bar"><i id="foehp"></i></div></div>
+  <div id="ret"><svg viewBox="-50 -50 100 100"><path d="M-35-16A38 38 0 0 1-16-35M35-16A38 38 0 0 0 16-35M-35 16A38 38 0 0 0-16 35M35 16A38 38 0 0 1 16 35" stroke-linecap="round"/><circle r="3.5" fill="#fff" stroke="none"/><circle class="ch" r="45"/></svg></div>
+  <div id="pops"></div><div id="crew"></div>
+<div id="tags"></div><div id="depth"></div><div id="banner"></div><div id="count"></div>
+  <div id="stick"><i></i></div>
+  <button id="bpause" class="ctl" aria-label="Pause"><svg viewBox="-50 -50 100 100" aria-hidden="true"><path d="M-14-22V22M14-22V22"/></svg></button>
+  <button id="bswap" class="ctl" aria-label="Change weapon"></button>
+  <button id="bvision" class="ctl" aria-label="Dose Vision"><svg viewBox="-50 -50 100 100" aria-hidden="true"><circle class="track" r="46"/><circle class="load" r="46"/><g class="scope"><circle r="24"/><path d="M0-34V-14M0 34V14M-34 0H-14M34 0H14"/></g><circle class="dot0" r="4"/></svg><kbd>E</kbd><span id="visionn"></span></button>
+  <button id="bfire" class="ctl" aria-label="Fire"><svg viewBox="-50 -50 100 100" aria-hidden="true"><circle class="track" r="46"/><circle class="load" r="46"/><g class="tre"><path d="M0 0 11.5-31.5A33.5 33.5 0 0 0-11.5-31.5Z"/><path d="M0 0 11.5-31.5A33.5 33.5 0 0 0-11.5-31.5Z" transform="rotate(120)"/><path d="M0 0 11.5-31.5A33.5 33.5 0 0 0-11.5-31.5Z" transform="rotate(240)"/><circle class="gap" r="10"/><circle r="6"/></g></svg></button>
+  <div id="depths"><button class="ctl" id="bdeeper" aria-label="Deeper">+</button><button class="ctl" id="bnearer" aria-label="Shallower">−</button></div>
+</div>
+<div id="screen" hidden></div>
+<div id="load"><b>CELL ZERO</b><span>Growing the tissue</span></div>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>
