@@ -27,7 +27,7 @@ export function createBot(skill = 1, seed = 5, only = -1) {
           Math.abs(y - s.ay) * 30 +
           (f.type === 'clot' ? 60 : 0) +
           (f.type === 'echo' ? 30 : 0) +
-          (f.type === 'core' && s.boss!.kind === 'rampart' && s.boss!.open < 0.35 ? 60 : 0) -
+          (f.type === 'core' && (s.boss!.kind === 'rampart' || s.boss!.kind === 'gemini') && s.boss!.open < 0.35 ? 60 : 0) -
           (f.type === 'seed' ? 18 : 0) +
           (f.type === 'node' && blocked(s, f.x, f.y, f.z) ? 15 : 0);
         if (c < best) {

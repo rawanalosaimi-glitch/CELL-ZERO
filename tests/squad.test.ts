@@ -7,9 +7,9 @@ import { createSquad, RESCUE, squadScore, stepSquad, take } from '../src/sim/squ
 import { IDLE, STANDARD, type Input, type State } from '../src/sim/types';
 
 const crew = (n: number) => Array.from({ length: n }, () => STANDARD);
-function flight(n: number, seed: number, skill = 0.9) {
+function flight(n: number, seed: number, skill = 0.9, alike = false) {
   const s = createSquad(seed, crew(n)),
-    fly = crew(n).map((_, k) => wingman(skill, k + 1)),
+    fly = crew(n).map((_, k) => wingman(skill, alike ? 5 : k + 1)),
     tape: Input[][] = [];
   while (s.outcome === 'playing' && s.tick < 25000) {
     const now = fly.map((f, k) => {
@@ -100,4 +100,6 @@ it('Crossfire: the second pilot hits harder, the preview knows it, and the beam 
 it('two decent pilots can win, and one alone cannot open the gates by accident', () => {
   const won = [1, 2, 3, 5, 6, 8].filter(seed => flight(2, seed).s.outcome === 'won');
   expect(won.length).toBeGreaterThan(1);
+  // Pilots who think alike once waited forever for the closed core instead of shooting the gates.
+  for (const seed of [1, 2, 4]) expect(flight(2, seed, 0.9, true).s.outcome).toBe('won');
 });

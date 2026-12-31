@@ -96,15 +96,13 @@ export function diary(pages: Record<string, P>, look: () => unknown) {
   }, 2000);
   return {
     note,
-    /** Runs the rest of the test and prints the diary if it fails. */
+    /** Runs the rest of the test, then prints the diary. */
     async around(rest: () => Promise<void>) {
       try {
         await rest();
-      } catch (e) {
-        console.log(lines.join('\n'));
-        throw e;
       } finally {
         clearInterval(timer);
+        console.log(lines.join('\n'));
       }
     },
   };
