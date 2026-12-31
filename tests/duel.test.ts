@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest';
 import { ARENA, levelAt } from '../src/content/campaign';
-import { COUNTDOWN, Match, MESSAGES, PATIENCE } from '../src/game/match';
+import { COUNTDOWN, LONG_PATIENCE, Match, MESSAGES, PATIENCE } from '../src/game/match';
 import { isCode, newCode } from '../src/game/names';
 import { canPlay, fresh } from '../src/game/progress';
 import { pack } from '../src/game/tape';
@@ -145,11 +145,19 @@ it('a restarted server lets both players send their runs again', () => {
   expect(again.settle(at(9000))!.tallies).toEqual([tally(a.s), tally(b.s)]);
 });
 it('a player who disappears loses after a while, and one who leaves loses at once', () => {
-  const { inputs } = fly(3, createBot(1, 1), 2400),
+  // The rival is still flying: the seat is kept longer, and a pilot who comes back in that time plays on.
+  const { inputs } = fly(3, createBot(1, 1), 4000),
     m = started();
-  play(m, 0, inputs, 0, 2400);
-  expect(m.settle(at(0) + PATIENCE - 1000)).toBeNull();
-  expect(m.settle(at(0) + PATIENCE + 1000)).toMatchObject({ winner: 0, quit: 1 });
+  expect(inputs.length).toBeGreaterThan(3500);
+  play(m, 0, inputs);
+  expect(m.settle(at(0) + PATIENCE + 10_000)).toBeNull();
+  expect(m.settle(at(0) + LONG_PATIENCE - 1000)).toBeNull();
+  expect(m.settle(at(0) + LONG_PATIENCE + 1000)).toMatchObject({ winner: 0, quit: 1 });
+  // The rival has finished and would only be waiting.
+  const w = started();
+  play(w, 0, fly(3, createBot(1, 1)).inputs);
+  expect(w.settle(at(0) + PATIENCE - 1000)).toBeNull();
+  expect(w.settle(at(0) + PATIENCE + 1000)).toMatchObject({ winner: 0, quit: 1 });
   const q = started();
   q.quit(0);
   expect(q.settle(at(10))).toMatchObject({ winner: 1, quit: 0 });

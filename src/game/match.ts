@@ -13,7 +13,9 @@ export const COUNTDOWN = 4000;
 /** Ticks a player may be ahead of the clock before it counts as running the game faster than time. */
 const AHEAD = 90;
 /** Milliseconds a player may be behind, or gone, before the match is given to the other one. */
-export const PATIENCE = 30_000;
+export const PATIENCE = 30_000,
+  /** The same while the other one is still flying, who then has nothing to wait for. Enough to reopen the page on a slow phone. */
+  LONG_PATIENCE = 75_000;
 /** A pilot in flight who sends nothing for this long has lost the line, even if the socket has not noticed. */
 const SILENT = 3000;
 /** Most ticks one message may carry, and most messages in a match (two a second, with plenty of room). */
@@ -194,8 +196,12 @@ export class Match {
   settle(now: number): Result | null {
     if (this.phase !== 'play') return null;
     const [a, b] = this.seats;
-    const late = this.due(now) - (PATIENCE * 60) / 1000,
-      waits = [a, b].map(s => !s.quit && s.state!.outcome === 'playing' && s.have < late && now > this.mercy);
+    const flying = (s: Seat) => !s.quit && s.state!.outcome === 'playing',
+      behind = (s: Seat, ms: number) => flying(s) && s.have < this.due(now) - (ms * 60) / 1000 && now > this.mercy,
+      waits = [a, b].map((s, i) => {
+        const o = i ? a : b;
+        return behind(s, flying(o) && !behind(o, PATIENCE) ? LONG_PATIENCE : PATIENCE);
+      });
     if (waits[0] && waits[1]) (a.have <= b.have ? a : b).quit = true;
     else [a, b].forEach((s, i) => (s.quit ||= waits[i]));
     const w = judge({ state: a.state!, quit: a.quit }, { state: b.state!, quit: b.quit });
