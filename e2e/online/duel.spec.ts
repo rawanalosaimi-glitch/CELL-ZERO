@@ -1,13 +1,10 @@
 /** Radiation Duel over the real server code, running in Cloudflare's own runtime on this machine. Two separate browsers. */
-import { expect, test, type Browser, type Page } from '@playwright/test';
+import { expect, SITE, test, tidy, type Browser, type Page } from './site';
 import { Hands, play } from '../hands';
 /* eslint-disable @typescript-eslint/no-explicit-any */
 declare const __cz: any;
 
-/** Pages left open would keep flying in the background and slow down the next test. */
-test.afterEach(async ({ browser }) => {
-  for (const c of browser.contexts()) await c.close();
-});
+test.afterEach(({ browser }) => tidy(browser));
 
 const pilot = async (browser: Browser, name: string, url = '/') => {
   const c = await browser.newContext({ hasTouch: true, isMobile: true, viewport: { width: 750, height: 342 }, deviceScaleFactor: 0.25 }),
@@ -128,7 +125,7 @@ test('expired invitations, a third pilot, other websites and forged messages are
   await third.tap('text=Join duel');
   await expect(third.locator('.bad')).toContainText('Two pilots are already');
   expect((await request.get('/duel/' + code)).status()).toBe(403); // no origin at all
-  expect((await request.get('/duel/' + code, { headers: { origin: 'http://localhost:8787' } })).status()).toBe(426);
+  expect((await request.get('/duel/' + code, { headers: { origin: SITE } })).status()).toBe(426);
   const other = await browser.newPage();
   await other.goto('about:blank');
   const talk = (page: Page, send: string[] | 'bytes') =>
@@ -144,7 +141,7 @@ test('expired invitations, a third pilot, other websites and forged messages are
           w.onclose = () => done('closed');
           setTimeout(() => done('ACCEPTED'), 4000);
         }),
-      [`ws://localhost:8787/duel/${code}`, send] as const,
+      [`${SITE.replace(/^http/, 'ws')}/duel/${code}`, send] as const,
     );
   expect(await talk(other, ['{"t":"ready","on":true}'])).toBe('closed'); // another origin never gets in
   expect(await talk(third, ['{"t":"ready","on":true}'])).toBe('say hello first');

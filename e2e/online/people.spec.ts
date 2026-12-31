@@ -1,12 +1,9 @@
 /** Accounts, friends, ranked matches and verified leaderboards over the real server code. Every "player" is a separate browser. */
-import { expect, test, type Browser, type Page } from '@playwright/test';
+import { expect, test, tidy, type Browser, type Page } from './site';
 /* eslint-disable @typescript-eslint/no-explicit-any */
 declare const __cz: any;
 
-/** Pages left open would keep flying in the background and slow down the next test. */
-test.afterEach(async ({ browser }) => {
-  for (const c of browser.contexts()) await c.close();
-});
+test.afterEach(({ browser }) => tidy(browser));
 
 const pilot = async (browser: Browser, name: string, save: object = {}) => {
   const c = await browser.newContext({ viewport: { width: 750, height: 342 }, deviceScaleFactor: 0.25 }),

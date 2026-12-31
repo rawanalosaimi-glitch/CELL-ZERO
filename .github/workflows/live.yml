@@ -1,0 +1,24 @@
+# Plays on the real, hosted game: whole duels, a squad mission, invitations, lost connections and forged scores.
+# Start by hand: Actions > Live game > Run workflow. It uses a small part of the server's free daily quota.
+name: Live game
+on:
+  workflow_dispatch:
+    inputs:
+      url: { description: Address of the hosted game, required: true, type: string }
+permissions: { contents: read }
+concurrency: { group: live }
+jobs:
+  play:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix: { part: [visitor, duel, people, squad] }
+    env: { CZ_URL: '${{ inputs.url }}' }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npx playwright test -c playwright.online.config.ts --trace off ${{ matrix.part }}.spec

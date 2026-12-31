@@ -1,12 +1,9 @@
 /** A co-op mission between separate browsers over the real server code. Scripted test pilots press the buttons; every connection is real. */
-import { expect, test, type Browser, type Page } from '@playwright/test';
+import { expect, test, tidy, type Browser, type Page } from './site';
 /* eslint-disable @typescript-eslint/no-explicit-any */
 declare const __cz: any;
 
-/** Pages left open would keep flying in the background and slow down the next test. */
-test.afterEach(async ({ browser }) => {
-  for (const c of browser.contexts()) await c.close();
-});
+test.afterEach(({ browser }) => tidy(browser));
 
 const clear = { clears: 1, best: 210000, stars: 1, time: 130, accuracy: 0.7, chain: 40 };
 const pilot = async (browser: Browser, name: string, path = '/') => {
