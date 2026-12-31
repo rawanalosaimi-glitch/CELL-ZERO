@@ -80,6 +80,9 @@ it('the mission is lost only when every ship is down', () => {
   expect(s.outcome).toBe('playing');
   hit(1);
   expect(s.outcome).toBe('playing');
+  // Something to collect is in the air at that moment, and nobody is left to collect it.
+  const { x, y, z } = s.crew![2].ship;
+  s.pickups.push({ id: 9999, kind: 'repair', x: x + 9, y, z: z + 8, px: x + 9, py: y, pz: z + 8, dead: false });
   hit(2);
   expect([s.outcome, s.why]).toEqual(['lost', 'hull']);
 });

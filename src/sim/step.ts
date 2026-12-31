@@ -510,7 +510,8 @@ export function guns(s: State, i: Input, k: number) {
 function closest(s: State, o: { x: number; y: number }): Hands {
   if (!s.crew) return s;
   const d = (m: Hands) => square(o.x - m.ship.x) + square(o.y - m.ship.y);
-  return s.crew.filter(m => !m.ship.down).reduce((a, m) => (d(m) < d(a) ? m : a));
+  const up = s.crew.filter(m => !m.ship.down);
+  return up.reduce((a, m) => (d(m) < d(a) ? m : a), up[0] ?? s.crew[0]); // the last ship may have fallen in this very tick
 }
 /** Whatever is in the air or in the way, and the end of the mission. */
 export function world(s: State, k: number, dt: number, hall: boolean) {

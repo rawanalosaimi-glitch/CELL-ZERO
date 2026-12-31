@@ -53,7 +53,9 @@ export const modsOfKit = (k: Kit): Mods => {
   SHIPS[k.ship].apply(m);
   return m;
 };
-const coast = (i: Input): Input => ({ ...IDLE, ax: i.ax, ay: i.ay, stick: i.stick });
+/** How long a trigger stays held when inputs are late, in ticks. Without this one lost packet would empty a charging HADRON. */
+export const HOLD = 30;
+const coast = (i: Input, held: boolean): Input => ({ ...IDLE, ax: i.ax, ay: i.ay, stick: i.stick, fire: i.fire && held });
 
 export class Crew {
   phase: Phase = 'lobby';
@@ -67,6 +69,8 @@ export class Crew {
   result: SquadScore | null = null;
   private waiting: Map<number, Input>[] = [];
   private last: Input[] = [];
+  /** Ticks in a row without an input, for each pilot. */
+  private gap: number[] = [];
   private heard: number[] = [];
 
   /** Takes a seat, or comes back to it. -1 when there is none. */
@@ -111,6 +115,7 @@ export class Crew {
   private open() {
     this.waiting = this.seats.map(() => new Map());
     this.last = this.seats.map(() => IDLE);
+    this.gap = this.seats.map(() => 0);
     this.heard = this.seats.map(() => this.startAt);
   }
   /** A pilot's inputs from tick `from` on. Returns why they are refused, or nothing. */
@@ -156,7 +161,8 @@ export class Crew {
         this.seats.forEach((_, n) => {
           const i = this.waiting[n].get(this.ticks);
           this.waiting[n].delete(this.ticks);
-          out.push((this.last[n] = i ?? coast(this.last[n])));
+          this.gap[n] = i ? 0 : (this.gap[n] ?? 0) + 1;
+          out.push((this.last[n] = i ?? coast(this.last[n], this.gap[n] <= HOLD)));
         });
         this.ticks++;
       }

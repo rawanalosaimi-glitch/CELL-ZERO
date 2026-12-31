@@ -1,6 +1,6 @@
 /** The squad room and its prediction, over a simulated network with delay, jitter and a broken line. No browser, no server. */
 import { expect, it } from 'vitest';
-import { Crew, GRACE, kitOf, modsOfKit, replaySquad, TURN } from '../src/game/crew';
+import { Crew, GRACE, HOLD, kitOf, modsOfKit, replaySquad, TURN } from '../src/game/crew';
 import { pack } from '../src/game/tape';
 import { wingman } from '../src/sim/bot';
 import { hashState } from '../src/sim/step';
@@ -89,13 +89,19 @@ it('a silent pilot is waited for, but not for long, and then drifts without firi
   const late = c.close(at(8) + GRACE + 40)!,
     all = unpack(late.bytes);
   expect(all[0].fire).toBe(true);
-  expect([all[1].fire, all[1].ax]).toEqual([false, 50]);
+  // One late packet does not let go of the trigger: a charging HADRON would start again from nothing.
+  expect([all[1].fire, all[1].ax]).toEqual([true, 50]);
+  c.inputs(0, 8, pack(Array(80).fill(fire[0])), at(90));
+  const rest = unpack(c.close(at(88) + GRACE)!.bytes).filter((_, k) => k % 2);
+  expect(rest.length).toBeGreaterThan(HOLD);
+  expect(rest.findIndex(i => !i.fire)).toBe(HOLD - TURN); // half a second in all
+  expect(rest.at(-1)).toMatchObject({ fire: false, ax: 50 });
   expect(c.listen(at(150))).toBe(false);
-  c.inputs(0, 12, pack(fire), at(200));
+  c.inputs(0, c.ticks, pack(fire), at(200));
   expect(c.listen(at(200))).toBe(true); // nothing from the second pilot for more than two seconds
   expect(c.seats.map(s => s.here)).toEqual([true, false]);
   c.join('p1', 'Pilot 1', KIT, at(210));
-  c.inputs(0, 16, pack(fire), at(210));
+  c.inputs(0, c.ticks, pack(fire), at(210));
   expect(c.seats[1].here).toBe(true);
 });
 it('the future, nonsense and other rooms are refused; a restarted room takes back its turns', () => {

@@ -42,6 +42,23 @@ const go = async (crew: Page[]) => {
   for (const p of crew) await p.waitForFunction(() => __cz.mode === 'play');
 };
 
+const look = () => {
+  const q = __cz.squad,
+    z = q?.sure;
+  return {
+    sure: z?.tick,
+    ahead: q?.ahead?.tick,
+    lead: q?.lead,
+    lost: q?.lost,
+    phase: q?.phase,
+    out: z?.outcome,
+    section: z?.section,
+    boss: z?.boss && [z.boss.phase, Math.round(z.boss.hp)],
+    score: z?.score,
+    crew: z?.crew?.map((c: any) => [c.down ?? c.hull, c.shots]),
+  };
+};
+
 test('three pilots fly one mission: same world, same result, a score from the server', async ({ browser }) => {
   test.setTimeout(290_000);
   const { crew, code } = await squad(browser, 3),
@@ -57,7 +74,10 @@ test('three pilots fly one mission: same world, same result, a score from the se
   const at = await Promise.all(crew.map(p => p.evaluate(() => [__cz.squad.sure.tick, __cz.squad.sure.score])));
   console.log(JSON.stringify(at));
   await expect(crew[0].locator('#crew > div')).toHaveCount(3);
-  for (const p of crew) await p.waitForSelector('.crewres', { timeout: 230_000 });
+  const log = diary({ a: crew[0], b: crew[1], c: crew[2] }, look);
+  await log.around(async () => {
+    for (const p of crew) await p.waitForSelector('.crewres', { timeout: 230_000 });
+  });
   const all = await Promise.all(crew.map(p => p.evaluate(() => __cz.squad.result)));
   console.log(JSON.stringify(all[0]));
   expect(all[1]).toEqual(all[0]);
@@ -71,22 +91,7 @@ test('one line breaks and one page reloads in the middle, and the squad flies on
     [a, b] = crew;
   for (const p of crew) await fly(p, 0.9);
   await go(crew);
-  const log = diary({ a, b }, () => {
-    const q = __cz.squad,
-      z = q?.sure;
-    return {
-      sure: z?.tick,
-      ahead: q?.ahead?.tick,
-      lead: q?.lead,
-      lost: q?.lost,
-      phase: q?.phase,
-      out: z?.outcome,
-      section: z?.section,
-      boss: z?.boss && [z.boss.phase, Math.round(z.boss.hp)],
-      score: z?.score,
-      crew: z?.crew?.map((c: any) => [c.down ?? c.hull, c.shots]),
-    };
-  });
+  const log = diary({ a, b }, look);
   await log.around(async () => {
     await a.waitForFunction(() => __cz.squad.sure.tick > 400, null, { timeout: 60_000 });
     await a.context().setOffline(true);

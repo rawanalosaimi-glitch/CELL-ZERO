@@ -37,12 +37,15 @@ const launch = async (page: Page, organ: string) => {
   await expect(page.locator('body')).toHaveClass(/playing/);
 };
 /** A scripted pilot flies the level that the menus opened, start to finish, through the same rules as a person. */
-const fly = (page: Page, skill = 1) =>
-  page.evaluate(k => {
+const fly = async (page: Page, skill = 1) => {
+  const outcome = await page.evaluate(k => {
     __cz.auto(true, k);
     while (__cz.s.outcome === 'playing') __cz.skip(600);
     return __cz.s.outcome as string;
   }, skill);
+  await page.waitForFunction(() => __cz.mode === 'won' || __cz.mode === 'lost'); // the result is saved with the next picture
+  return outcome;
+};
 
 test('winning opens the next level, and progress survives a refresh', async ({ page }) => {
   await open(page);
