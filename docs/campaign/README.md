@@ -105,7 +105,7 @@ Run on 29 December 2026 (UTC) on Linux, Node 22, Chromium with software renderin
 | Personal bests for each level and the daily challenge | Working, saved in the browser |
 | Daily challenge: one level, seed and twist a day, the same for everyone | Working offline |
 | Ranked run: fixed seed, standard ship, no upgrades, no continues | Working |
-| Score server: global, weekly, daily and per-level tables | Built and tested on one machine. **Not hosted** |
+| Score server: global, weekly, daily and per-level tables | Built and tested on one machine at that time. Since replaced by the [online leaderboards](../TESTING_REPORT.md#on-the-hosted-game) |
 
 The browser sends the controls pressed, never a score. The server plays the run again with the same rules and computes the score itself, so an edited score is ignored, a changed run fails and the same run cannot be sent twice. Boards start empty and are never filled with invented names.
 

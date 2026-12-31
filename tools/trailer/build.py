@@ -11,15 +11,15 @@ os.makedirs(W, exist_ok=True); os.makedirs(OUT, exist_ok=True)
 FPS = 24
 # (chapter, source, start in clip, seconds, headline, caption). source: a clip name, 'card:NAME' or 'still:PATH'
 CUT = json.load(open(HERE + '/cut.json'))
-# A third argument 'join' only puts the finished parts and music together again.
-JOIN = 'join' in sys.argv[3:]
+# A third argument 'join' only puts the finished parts and music together again. Numbers after it are parts to make anew, as in: join 27 30
+JOIN, REDO = 'join' in sys.argv[3:], {int(x) for x in sys.argv[3:] if x.isdigit()}
 def sh(*a, part=False):
     if not (part and JOIN): subprocess.run(a, check=True)
 def clock(t, sep=','):
     ms = round(t * 1000); return f'{ms//3600000:02}:{ms//60000%60:02}:{ms//1000%60:02}{sep}{ms%1000:03}'
 # 1. overlays and cards, drawn by the browser with the game's own typeface
 json.dump(CUT, open(W + '/cut.json', 'w'))
-sh('node', HERE + '/cards.mjs', W + '/cut.json', W, part=True)
+sh('node', HERE + '/cards.mjs', W + '/cut.json', W, part=not REDO)
 # 2. every segment as its own file with sound
 t, srt, rows, parts = 0, [], [], []
 for i, (chapter, src, a, d, head, text) in enumerate(CUT):
@@ -40,7 +40,7 @@ for i, (chapter, src, a, d, head, text) in enumerate(CUT):
         af = f'[1:a]volume=0.9,afade=t=in:d=0.15,afade=t=out:st={d-0.3}:d=0.3,apad=whole_dur={d}[a]'
     capin = f"[2:v]format=rgba,fade=t=in:st=0.15:d=0.3:alpha=1,fade=t=out:st={d-0.35}:d=0.3:alpha=1[c];[b][c]overlay=0:0,format=yuv420p[v]"
     sh('ffmpeg', '-y', '-loglevel', 'error', *vin, *aud, '-loop', '1', '-framerate', str(FPS), '-t', str(d), '-i', cap, '-filter_complex', f'{base};{af};{capin}',
-       '-map', '[v]', '-map', '[a]', '-frames:v', str(n), '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '16', '-c:a', 'pcm_s16le', o.replace('.mp4', '.mov'), part=True)
+       '-map', '[v]', '-map', '[a]', '-frames:v', str(n), '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '16', '-c:a', 'pcm_s16le', o.replace('.mp4', '.mov'), part=i not in REDO)
     parts.append(o.replace('.mp4', '.mov'))
     if text: srt.append((t + 0.1, t + d - 0.1, (head + '. ' if head else '') + text))
     rows.append((t, chapter, src, head, text)); t += n / FPS

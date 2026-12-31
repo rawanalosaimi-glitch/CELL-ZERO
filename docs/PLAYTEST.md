@@ -28,7 +28,7 @@ Phone model ______ Smooth? yes / sometimes stutters / no. Did it get hot?
 
 ## Two devices: Radiation Duel
 
-Needs the hosted address. **Use two phones on different networks**, for example one on Wi-Fi and one on mobile data.
+Address: [cell-zero.ronsug-1234.workers.dev](https://cell-zero.ronsug-1234.workers.dev). **Use two phones on different networks**, for example one on Wi-Fi and one on mobile data.
 
 Phones ______ and ______ Browsers ______ and ______
 
@@ -39,14 +39,14 @@ Phones ______ and ______ Browsers ______ and ______
 5. **Rematch** on both. Is the tumor laid out differently, and are the wins kept? ______
 6. During the rematch, switch phone B to airplane mode for 10 seconds, then back. Does it say *reconnecting* and then continue? ______
 7. In a third match, close the page on phone B and open the link again within 15 seconds. Is the match still there? ______
-8. In a fourth match, close phone B and leave it closed. Does phone A win after about 30 to 45 seconds? ______
+8. In a fourth match, close phone B and leave it closed. Does phone A win once it has finished its own flight, or after about 90 seconds at most? ______
 9. Was the result fair? Who played better, and did they win? ______
 
 **Radiation Duel is complete when 1 to 5 work.** For anything that fails, write down the number, the screenshot and the time.
 
 ## Two to four devices: Squad Campaign
 
-Needs the hosted address. Each pilot needs HELIOS at 2,000 RPS: win the Skin mission first, then upgrade it in the Radiation Lab.
+Use the same address. Each pilot needs HELIOS at 2,000 RPS: win the Skin mission first, then upgrade it in the Radiation Lab.
 
 1. Phone A: **Squad Campaign**, **Open a squad room**, **Share invitation**. The others open the link.
 2. Everybody taps **Ready**. Do all screens show every ship? ______

@@ -2,9 +2,9 @@
 
 One free Cloudflare Worker serves the page, duel rooms, squad rooms, accounts, friends and rankings. The database is created by itself. There is no password or key to store.
 
-**Not done yet.** The game has only run on Cloudflare's runtime on a test computer.
+**Done on 31 December 2026.** The game runs at **[cell-zero.ronsug-1234.workers.dev](https://cell-zero.ronsug-1234.workers.dev)** on the free plan. Every upload to the `main` branch on GitHub updates it by itself within about a minute. Test results on the hosted game are in the [testing report](TESTING_REPORT.md#on-the-hosted-game).
 
-**If any page asks for a payment card or a paid plan, stop there.** Cloudflare's product page says [no credit card is required](https://www.cloudflare.com/product/durable-objects/), but the sign-up has not been tried.
+The steps below show how it was set up, and how to host a copy.
 
 ## 1. GitHub
 
@@ -24,9 +24,13 @@ One free Cloudflare Worker serves the page, duel rooms, squad rooms, accounts, f
 
 4. Deploy. The game appears at `https://cell-zero.<your-name>.workers.dev`. Write that address down.
 
-Button names may differ slightly; these steps were written from the documentation. Every later upload to GitHub updates the site by itself.
+Button names may differ slightly. Every later upload to GitHub updates the site by itself.
 
 ## 3. Check it
+
+Automatic: on GitHub, open **Actions**, **Live game**, **Run workflow**, and enter the address. Real browsers then play duels and squad missions on it, and delete their accounts afterwards. It uses part of the daily free quota, and an upload during the run would break its matches.
+
+By hand:
 
 1. Open the address on a phone. The home screen has **Radiation Duel**, and inside it **Invite a friend**. If that button is missing, the build command is wrong.
 2. Play the [two-device test](PLAYTEST.md#two-devices-radiation-duel).

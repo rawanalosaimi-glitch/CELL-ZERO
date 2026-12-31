@@ -2,7 +2,7 @@
 
 31 December 2026
 
-**Built and tested on one machine. Not hosted yet, and never played on two real devices, so it is not complete.** Hosting needs a Cloudflare account: [steps](../HOSTING.md).
+> This report describes the game before it was hosted. It is now [online](https://cell-zero.ronsug-1234.workers.dev). Current results: [testing report](../TESTING_REPORT.md).
 
 ![A duel, with both scores at the top](duel.jpg)
 
@@ -16,7 +16,7 @@
 | Live opponent | Score, tumor and healthy tissue of the rival, updated twice a second |
 | Results | The server plays both runs from the button presses and calculates both scores. The game never sends a score |
 | Verdict | Side-by-side results with VICTORY, DEFEAT or DRAW, and Rematch with a new layout |
-| Lost connection | The ship flies on, and the missed part is sent when the connection returns. After 30 to 45 seconds away, the other pilot wins |
+| Lost connection | The ship flies on, and the missed part is sent when the connection returns. After 30 to 45 seconds away, the other pilot wins (today: 75 seconds while the other is still flying) |
 | Practice | Three scripted pilots, clearly labelled. Works in every copy, without a server |
 
 | Screens | |

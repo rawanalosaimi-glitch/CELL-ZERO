@@ -18,7 +18,7 @@
 - Time runs at three quarters speed. Flying and firing go on as normal.
 - For BRAGG and HADRON the peak can be moved by hand: wheel on a computer, optional + and − buttons on a phone.
 
-**The preview and the shot are the same calculation.** The old firing code was split into *work out the shot* and *apply it*, and Dose Vision draws the first part. It is a game readout, not dosimetry: see [the science notes](../SCIENTIFIC_VALIDATION.md#dose-vision-a-game-readout-not-dosimetry).
+**The preview and the shot are the same calculation.** The old firing code was split into *work out the shot* and *apply it*, and Dose Vision draws the first part. It is a game readout, not dosimetry: see [the science notes](../SCIENTIFIC_VALIDATION.md#dose-vision).
 
 ## Controls
 

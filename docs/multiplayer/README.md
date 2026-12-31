@@ -2,7 +2,7 @@
 
 > This was the experiment before Phase 2. The real duel is described in [the Phase 2 report](../phase-2/README.md). It fixes the restart problem listed at the end.
 
-Run on 30 December 2026. **Nothing here is in the game yet, and nothing is hosted.** The code is in [`proof/`](../../proof), and the raw numbers are in [result.json](result.json).
+Run on 30 December 2026. Nothing here was in the game at that time, and nothing was hosted. [What is online today](../HOSTING.md). The code is in [`proof/`](../../proof), and the raw numbers are in [result.json](result.json).
 
 ## Answer
 

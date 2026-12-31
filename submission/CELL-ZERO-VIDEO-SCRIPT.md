@@ -36,4 +36,4 @@ Every moving picture was filmed in the game with `tools/film.mjs`. **The ship is
 | 2:30 | Development | card:arch | A run is its button presses. The server flies it again to calculate the score. |
 | 2:37 | Development | card:science | Four simplified beam models. A game, not a treatment planning tool. |
 | 2:44 | Development | card:build | One developer, Rawan Helal Alosaimi, assisted by Claude Code. 171 automated tests. |
-| 2:51 | Closing | card:end | The strongest beam does not always win. The smartest radiation strategy wins. Rawan Helal Alosaimi. |
+| 2:51 | Closing | card:end | The strongest beam does not always win. The smartest radiation strategy wins. Play at cell-zero.ronsug-1234.workers.dev. Rawan Helal Alosaimi. |

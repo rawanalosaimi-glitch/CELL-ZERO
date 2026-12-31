@@ -6,7 +6,7 @@ A 3D sci-fi shooter for the browser. Fly a small ship through a living body, des
 
 **Rawan Helal Alosaimi**, Solo Developer & Medical Physics Student, Princess Nourah University. CELL ZERO is an individual project with one participant, built with AI assistance from Claude. [Who did what](#who-did-what)
 
-**[Play in the browser](https://claude.ai/artifact/Kb4BXSFKrLLCwTNFUnftFi)**: Solo Campaign and duel practice, no account needed.
+**[Play now: cell-zero.ronsug-1234.workers.dev](https://cell-zero.ronsug-1234.workers.dev)**. All three modes, in the browser, free, no account needed.
 
 > Science fiction for learning and fun. Weapon values are invented, and nothing here is medical advice. See [scientific validation](docs/SCIENTIFIC_VALIDATION.md).
 
@@ -17,8 +17,8 @@ A 3D sci-fi shooter for the browser. Fly a small ship through a living body, des
 | Mode               | What you get                                                                     | Status                                                                                                    |
 | ------------------ | -------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
 | **Solo Campaign**  | Five organs, five bosses, stars, ranks                                           | Playable. Levels 6 to 8 are shown as _In development_                                                     |
-| **Squad Campaign** | Two to four pilots in one world, rescues, crossfire, a boss that needs two teams | One mission, tested between browsers on one machine. Not hosted yet                                       |
-| **Radiation Duel** | Two pilots, two copies of one tumor. The cleaner treatment wins                  | Practice against scripted pilots works everywhere. Real matches are tested on one machine. Not hosted yet |
+| **Squad Campaign** | Two to four pilots in one world, rescues, crossfire, a boss that needs two teams | One mission. Playable online: open a room and share the link                                       |
+| **Radiation Duel** | Two pilots, two copies of one tumor. The cleaner treatment wins                  | Playable online: invite a friend, find a ranked duel, or practice against scripted pilots |
 
 ## What makes it different
 
@@ -40,10 +40,10 @@ npm run dev        # then open the address it prints
 | ---------------------------------- | --------------------------------------------------------------------------------------------------------- |
 | `npm run build`                    | Builds to `dist/`, and makes `dist/cell-zero.html`, one file you can open by double-clicking              |
 | `npm run online`                   | The online version with duels, squads, friends and rankings, on your own computer at `localhost:8787`     |
-| `npm run deploy`                   | Puts it on Cloudflare. First read [hosting](docs/HOSTING.md)                                              |
+| `npm run deploy`                   | Puts it on your own Cloudflare account. First read [hosting](docs/HOSTING.md)                                              |
 | `npm test`                         | Rules, beams, economy, AI, online rooms and architecture                                                  |
 | `npm run e2e`                      | Browser tests with mouse, keyboard and touch. Build first, and run `npx playwright install chromium` once |
-| `npm run e2e:online`               | Several browsers play whole matches against the local server. Start `npm run online` first                |
+| `npm run e2e:online`               | Several browsers play whole matches against the local server, or against the hosted game with `CZ_URL=<address>`                |
 | `npm run balance`, `duel`, `squad` | Scripted pilots fly missions and print tables                                                             |
 
 ## Controls

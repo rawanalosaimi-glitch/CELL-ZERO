@@ -11,9 +11,9 @@ Updated 31 December 2026. Deadline: **1 February 2027, 01:59 in Riyadh.**
 | Dose Vision with green, yellow and red | **Implemented** |
 | Adaptive Tumor AI | **Implemented and measured** with scripted pilots, not with people |
 | Medical briefings | **Implemented** for every playable mission. Waiting for review |
-| Radiation Duel, matchmaking, ratings, weekly championship | **Implemented, tested on one machine.** Pending: hosting and two real devices |
-| Squad Campaign: one mission | **Implemented, tested on one machine.** Pending: hosting and real devices |
-| Guests, friends, invitations, leaderboards | **Implemented, tested on one machine.** Pending: hosting |
+| Radiation Duel, matchmaking, ratings, weekly championship | **Live online, tested there with automated browsers.** Pending: two real devices |
+| Squad Campaign: one mission | **Live online, tested there with automated browsers.** Pending: real devices |
+| Guests, friends, invitations, leaderboards | **Live online, tested there with automated browsers** |
 | Google sign-in | **Implemented, never tried with Google.** Needs a client ID |
 | Levels 6 to 8 | **Planned.** Shown as *In development* and cannot be opened |
 | Voice chat | **Not implemented**, on purpose. See [architecture](TECHNICAL_ARCHITECTURE.md#limits-and-decisions) |
@@ -23,10 +23,9 @@ The game shows no button for something that does not work.
 ## Next
 
 1. Play this build on real phones ([checklist](PLAYTEST.md)).
-2. Cloudflare hosting ([steps](HOSTING.md)).
-3. Duel and Squad on real devices. Fix what that finds.
-4. Medical and physics review of [the briefings and equations](SCIENTIFIC_VALIDATION.md#please-check).
-5. Only then more content: level 6, a second squad mission.
+2. Duel and Squad on real devices. Fix what that finds.
+3. Medical and physics review of [the briefings and equations](SCIENTIFIC_VALIDATION.md#please-check).
+4. Only then more content: level 6, a second squad mission.
 
 ## Rules
 
@@ -226,7 +225,7 @@ Adaptation is always off in ranked play, and it is described as fiction, not as 
 
 1. **Test Phase 1 and a practice duel on a real phone.**
 2. Done: the GitHub repository `CELL-ZERO`.
-3. Create a free Cloudflare account and follow [the hosting steps](HOSTING.md). If it asks for a payment card, stop.
+3. Done: the free Cloudflare account and [hosting](HOSTING.md).
 4. Play one duel between two real devices.
 5. Before Phase 4: name who reviews the medical and physics text.
 6. Before Phase 7: create a Google client ID.
