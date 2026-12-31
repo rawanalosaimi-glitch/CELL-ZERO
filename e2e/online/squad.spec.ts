@@ -1,5 +1,5 @@
 /** A co-op mission between separate browsers over the real server code. Scripted test pilots press the buttons; every connection is real. */
-import { expect, test, tidy, type Browser, type Page } from './site';
+import { diary, expect, test, tidy, type Browser, type Page } from './site';
 /* eslint-disable @typescript-eslint/no-explicit-any */
 declare const __cz: any;
 
@@ -14,7 +14,7 @@ const pilot = async (browser: Browser, name: string, path = '/') => {
   });
   await p.addInitScript(
     v => localStorage.getItem('cell-zero-3') || localStorage.setItem('cell-zero-3', v),
-    JSON.stringify({ quality: 0, name, levels: { skin: clear }, arms: [2, 1, 1, 1] }),
+    JSON.stringify({ quality: 0, name: 'QA ' + name, levels: { skin: clear }, arms: [2, 1, 1, 1] }),
   );
   await p.goto(path);
   await p.waitForFunction(() => (window as any).__cz);
@@ -71,24 +71,43 @@ test('one line breaks and one page reloads in the middle, and the squad flies on
     [a, b] = crew;
   for (const p of crew) await fly(p, 0.9);
   await go(crew);
-  await a.waitForFunction(() => __cz.squad.sure.tick > 400, null, { timeout: 60_000 });
-  await a.context().setOffline(true);
-  await a.evaluate(() => __cz.squad.ws.close());
-  await a.waitForFunction(() => __cz.squad.lost);
-  await a.waitForTimeout(3000);
-  expect(await b.evaluate(() => __cz.squad.seats[0].here)).toBe(false);
-  const t = await b.evaluate(() => __cz.squad.sure.tick);
-  await b.waitForTimeout(1500);
-  expect(await b.evaluate(() => __cz.squad.sure.tick)).toBeGreaterThan(t + 30); // nobody has to wait
-  await a.context().setOffline(false);
-  await a.waitForFunction(() => !__cz.squad.lost && !__cz.squad.blind);
-  await b.goto('/?squad=' + code);
-  await b.waitForFunction(() => (window as any).__cz);
-  await fly(b, 0.9);
-  await b.waitForTimeout(500);
-  await b.click('text=Join squad');
-  await b.waitForFunction(() => __cz.mode === 'play' && __cz.squad.sure.tick > 600);
-  for (const p of crew) await p.waitForSelector('.crewres', { timeout: 230_000 });
-  const [x, y] = await Promise.all(crew.map(p => p.evaluate(() => __cz.squad.result)));
-  expect(x).toEqual(y);
+  const log = diary({ a, b }, () => {
+    const q = __cz.squad,
+      z = q?.sure;
+    return {
+      sure: z?.tick,
+      ahead: q?.ahead?.tick,
+      lead: q?.lead,
+      lost: q?.lost,
+      phase: q?.phase,
+      out: z?.outcome,
+      section: z?.section,
+      boss: z?.boss && [z.boss.phase, Math.round(z.boss.hp)],
+      score: z?.score,
+      crew: z?.crew?.map((c: any) => [c.down ?? c.hull, c.shots]),
+    };
+  });
+  await log.around(async () => {
+    await a.waitForFunction(() => __cz.squad.sure.tick > 400, null, { timeout: 60_000 });
+    await a.context().setOffline(true);
+    await a.evaluate(() => __cz.squad.ws.close());
+    await a.waitForFunction(() => __cz.squad.lost);
+    await a.waitForTimeout(3000);
+    expect(await b.evaluate(() => __cz.squad.seats[0].here)).toBe(false);
+    const t = await b.evaluate(() => __cz.squad.sure.tick);
+    await b.waitForTimeout(1500);
+    expect(await b.evaluate(() => __cz.squad.sure.tick)).toBeGreaterThan(t + 30); // nobody has to wait
+    await a.context().setOffline(false);
+    await a.waitForFunction(() => !__cz.squad.lost && !__cz.squad.blind);
+    log.note('b reloads');
+    await b.goto('/?squad=' + code);
+    await b.waitForFunction(() => (window as any).__cz);
+    await fly(b, 0.9);
+    await b.waitForTimeout(500);
+    await b.click('text=Join squad');
+    await b.waitForFunction(() => __cz.mode === 'play' && __cz.squad.sure.tick > 600);
+    for (const p of crew) await p.waitForSelector('.crewres', { timeout: 200_000 });
+    const [x, y] = await Promise.all(crew.map(p => p.evaluate(() => __cz.squad.result)));
+    expect(x).toEqual(y);
+  });
 });

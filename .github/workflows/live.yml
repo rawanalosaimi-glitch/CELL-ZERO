@@ -5,6 +5,8 @@ on:
   workflow_dispatch:
     inputs:
       url: { description: Address of the hosted game, required: true, type: string }
+      only: { description: 'Only tests whose name contains this', required: false, type: string }
+      times: { description: How often to run each test, required: false, type: string, default: '1' }
 permissions: { contents: read }
 concurrency: { group: live }
 jobs:
@@ -14,6 +16,20 @@ jobs:
     strategy:
       fail-fast: false
       matrix: { part: [visitor, duel, people, squad] }
+    env: { CZ_URL: '${{ inputs.url }}', ONLY: '${{ inputs.only }}', TIMES: '${{ inputs.times }}' }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npx playwright test -c playwright.online.config.ts --trace off ${{ matrix.part }}.spec -g "$ONLY" --repeat-each "${TIMES:-1}" --pass-with-no-tests
+  # Every test deletes its pilots. This looks at all leaderboards to make sure.
+  clean:
+    needs: play
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
     env: { CZ_URL: '${{ inputs.url }}' }
     steps:
       - uses: actions/checkout@v4
@@ -21,4 +37,4 @@ jobs:
         with: { node-version: 22, cache: npm }
       - run: npm ci
       - run: npx playwright install --with-deps chromium
-      - run: npx playwright test -c playwright.online.config.ts --trace off ${{ matrix.part }}.spec
+      - run: npx playwright test -c playwright.online.config.ts --trace off clean.spec

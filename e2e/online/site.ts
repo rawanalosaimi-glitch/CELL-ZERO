@@ -5,6 +5,7 @@
  */
 import { test as base, type Browser, type BrowserContext } from '@playwright/test';
 export { expect, type Browser, type Page } from '@playwright/test';
+import type { Page as P } from '@playwright/test';
 
 export const SITE = (process.env.CZ_URL || 'http://localhost:8787').replace(/\/+$/, '');
 const HOST = new URL(SITE).hostname,
@@ -69,4 +70,42 @@ export async function tidy(browser: Browser) {
   }
   keys.clear();
   await c.close();
+}
+
+/** A diary of a match for tests that break connections: what each page knew every two seconds, and what the server said. */
+export function diary(pages: Record<string, P>, look: () => unknown) {
+  const t0 = Date.now(),
+    lines: string[] = [],
+    note = (text: string) => void lines.push(`${((Date.now() - t0) / 1000).toFixed(1)} ${text}`);
+  for (const [n, p] of Object.entries(pages))
+    p.on('websocket', w => {
+      const at = new URL(w.url()).pathname.split('/')[1];
+      note(`${n} opens ${at}`);
+      w.on('close', () => note(`${n} closed ${at}`));
+      w.on('framereceived', f => {
+        const m = String(f.payload);
+        if (/^{"t":"(room|gap|no)"/.test(m)) note(`${n} < ${m.replace(/"id":"[^"]*",/, '').slice(0, 420)}`);
+      });
+    });
+  const timer = setInterval(() => {
+    for (const [n, p] of Object.entries(pages))
+      void p.evaluate(look).then(
+        v => note(`${n} ${JSON.stringify(v)}`),
+        () => 0,
+      );
+  }, 2000);
+  return {
+    note,
+    /** Runs the rest of the test and prints the diary if it fails. */
+    async around(rest: () => Promise<void>) {
+      try {
+        await rest();
+      } catch (e) {
+        console.log(lines.join('\n'));
+        throw e;
+      } finally {
+        clearInterval(timer);
+      }
+    },
+  };
 }

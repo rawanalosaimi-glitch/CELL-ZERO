@@ -1,5 +1,5 @@
 /** Radiation Duel over the real server code, running in Cloudflare's own runtime on this machine. Two separate browsers. */
-import { expect, SITE, test, tidy, type Browser, type Page } from './site';
+import { diary, expect, SITE, test, tidy, type Browser, type Page } from './site';
 import { Hands, play } from '../hands';
 /* eslint-disable @typescript-eslint/no-explicit-any */
 declare const __cz: any;
@@ -13,7 +13,7 @@ const pilot = async (browser: Browser, name: string, url = '/') => {
     throw e;
   });
   await page.addInitScript(n => {
-    if (!localStorage.getItem('cell-zero-3')) localStorage.setItem('cell-zero-3', JSON.stringify({ quality: 0, name: n }));
+    if (!localStorage.getItem('cell-zero-3')) localStorage.setItem('cell-zero-3', JSON.stringify({ quality: 0, name: 'QA ' + n }));
   }, name);
   await page.goto(url);
   await page.waitForFunction(() => (window as any).__cz);
@@ -80,28 +80,35 @@ test('one pilot loses the connection, the other reloads the page, and the match 
   await auto(a, 1);
   await auto(b, 0.4);
   await ready(a, b);
-  await a.waitForFunction(() => __cz.s.tick > 900, null, { timeout: 60_000 });
-  await a.context().setOffline(true);
-  await a.evaluate(() => __cz.duel.ws.close());
-  await a.waitForFunction(() => __cz.duel.lost);
-  await b.waitForFunction(() => document.getElementById('vrival')!.textContent!.includes('connection lost'));
-  await a.waitForTimeout(4000);
-  const before = await a.evaluate(() => __cz.s.tick);
-  await a.context().setOffline(false);
-  await a.waitForFunction(() => !__cz.duel.lost);
-  expect(before).toBeGreaterThan(1050); // the ship kept flying while offline
-  const had = await b.evaluate(() => __cz.s.tick);
-  await b.reload();
-  await b.waitForFunction(() => (window as any).__cz);
-  await auto(b, 0.4);
-  await b.tap('text=Join duel');
-  await b.waitForFunction(() => __cz.mode === 'play');
-  expect(await b.evaluate(() => __cz.s.tick)).toBeGreaterThan(had - 60);
-  const [x, y] = await Promise.all([result(a), result(b)]);
-  console.log(JSON.stringify(x.result.tallies.map((t: any) => [t.total, t.won, t.why, t.ticks])), x.title, y.title);
-  expect(x.result).toEqual(y.result);
-  expect(x.result.quit).toBe(-1);
-  expect([x.title, y.title].sort()).toEqual(['DEFEAT', 'VICTORY']);
+  const log = diary({ a, b }, () => {
+    const d = __cz.duel;
+    return { tick: __cz.s.tick, sent: d?.sent.length, rival: d?.rival?.have, lost: d?.lost, phase: d?.phase, out: __cz.s.outcome };
+  });
+  await log.around(async () => {
+    await a.waitForFunction(() => __cz.s.tick > 900, null, { timeout: 60_000 });
+    await a.context().setOffline(true);
+    await a.evaluate(() => __cz.duel.ws.close());
+    await a.waitForFunction(() => __cz.duel.lost);
+    await b.waitForFunction(() => document.getElementById('vrival')!.textContent!.includes('connection lost'));
+    await a.waitForTimeout(4000);
+    const before = await a.evaluate(() => __cz.s.tick);
+    await a.context().setOffline(false);
+    await a.waitForFunction(() => !__cz.duel.lost);
+    expect(before).toBeGreaterThan(1050); // the ship kept flying while offline
+    const had = await b.evaluate(() => __cz.s.tick);
+    log.note('b reloads');
+    await b.reload();
+    await b.waitForFunction(() => (window as any).__cz);
+    await auto(b, 0.4);
+    await b.tap('text=Join duel');
+    await b.waitForFunction(() => __cz.mode === 'play');
+    expect(await b.evaluate(() => __cz.s.tick)).toBeGreaterThan(had - 60);
+    const [x, y] = await Promise.all([result(a), result(b)]);
+    console.log(JSON.stringify(x.result.tallies.map((t: any) => [t.total, t.won, t.why, t.ticks])), x.title, y.title);
+    expect(x.result).toEqual(y.result);
+    expect(x.result.quit).toBe(-1);
+    expect([x.title, y.title].sort()).toEqual(['DEFEAT', 'VICTORY']);
+  });
 });
 test('leaving gives the other pilot the win at once', async ({ browser }) => {
   const { a, b } = await pair(browser);

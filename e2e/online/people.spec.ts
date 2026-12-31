@@ -15,7 +15,7 @@ const pilot = async (browser: Browser, name: string, save: object = {}) => {
     v => {
       if (!localStorage.getItem('cell-zero-3')) localStorage.setItem('cell-zero-3', v);
     },
-    JSON.stringify({ quality: 0, name, ...save }),
+    JSON.stringify({ quality: 0, name: 'QA ' + name, ...save }),
   );
   await page.goto('/');
   await page.waitForFunction(() => (window as any).__cz);
