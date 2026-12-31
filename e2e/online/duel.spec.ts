@@ -74,7 +74,7 @@ test('two thumbs against a second browser: same tumor, live scores, one verdict,
   await b.tap('text=Rematch');
   for (const p of [a, b]) await p.waitForFunction(() => __cz.mode === 'play' && __cz.duel.round === 2);
 });
-test('one pilot loses the connection, the other reloads the page, and the match still ends correctly', async ({ browser }) => {
+test('one pilot loses the connection, the other is gone for 36 seconds, and the match still ends correctly', async ({ browser }) => {
   test.setTimeout(270_000);
   const { a, b } = await pair(browser);
   await auto(a, 1);
@@ -97,9 +97,11 @@ test('one pilot loses the connection, the other reloads the page, and the match 
     expect(before).toBeGreaterThan(1050); // the ship kept flying while offline
     const had = await b.evaluate(() => __cz.s.tick);
     log.note('b reloads');
+    const left = Date.now();
     await b.reload();
     await b.waitForFunction(() => (window as any).__cz);
     await auto(b, 0.4);
+    await b.waitForTimeout(Math.max(0, 36_000 - (Date.now() - left))); // longer than 30 s: the rival is still flying, so the seat is kept
     await b.tap('text=Join duel');
     await b.waitForFunction(() => __cz.mode === 'play');
     expect(await b.evaluate(() => __cz.s.tick)).toBeGreaterThan(had - 60);

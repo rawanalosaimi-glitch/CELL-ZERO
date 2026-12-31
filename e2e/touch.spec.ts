@@ -187,6 +187,7 @@ for (const [w, h] of [
   test(`layout ${w} by ${h}: every control on screen, big enough and clear of the others`, async ({ page }) => {
     await page.setViewportSize({ width: w, height: h });
     await start(page, 'Lung', { levels: { skin: clear } });
+    await page.waitForSelector('#bswap .face'); // drawn with the first picture
     for (const [lefty, size] of [
       [false, 1],
       [true, 1],
@@ -227,7 +228,7 @@ for (const [w, h] of [
   });
 
 test('a whole mission is won with two thumbs', async ({ page }) => {
-  test.setTimeout(280_000);
+  test.setTimeout(480_000); // a mission takes two minutes, or much longer when every picture is drawn without a graphics card
   await start(page);
   const h = await Hands.on(page);
   expect(await play(page, h, true)).toBe('won');
